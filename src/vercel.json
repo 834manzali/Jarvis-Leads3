@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "name": "jarvis-leads-frontend-only",
+  "framework": "vite",
+  "buildCommand": "npm run vercel-build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "env": {
+    "DISABLE_SUPABASE": "true",
+    "FRONTEND_ONLY": "true",
+    "NO_SUPABASE": "true",
+    "DISABLE_EDGE_FUNCTIONS": "true",
+    "PROJECT_TYPE": "VITE_REACT_FRONTEND"
+  },
+  "functions": {},
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist",
+        "zeroConfig": false
+      }
+    }
+  ],
+  "ignoreCommand": "npx vercel-ignore-check",
+  "regions": ["sfo1"],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "github": {
+    "silent": true
+  },
+  "ignore": [
+    "supabase/**",
+    "utils/supabase/**",
+    "**/supabase/**"
+  ]
+}
